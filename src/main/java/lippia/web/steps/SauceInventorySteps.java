@@ -4,6 +4,7 @@ import com.crowdar.core.PageSteps;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import lippia.web.services.SauceAuthService;
 import lippia.web.services.SauceInventoryService;
 
 
@@ -14,19 +15,24 @@ public class SauceInventorySteps extends PageSteps {
         SauceInventoryService.verifyRemoveToCart();
     }
 
-    @Given("El carrito tiene el producto \"Sauce Labs Backpack\"")
-    public void verifyCartWhitSauceProduct(){
-        SauceInventoryService.clickAddToCartButton();
+//    @Given("El carrito tiene el producto \"Sauce Labs Backpack\"")
+//    public void verifyCartWhitSauceProduct(){
+//        SauceInventoryService.clickAddToCartButton();
+//    }
+
+    @When("Realizo click en el boton \"Add to cart\" de Sauce Labs Backpack")
+    public void clickButtonAddToCartSauceLabsBackpack() {
+        SauceInventoryService.clickAddToCartButtonLabsBackpack();
     }
 
-    @When("El cliente hace click en el boton \"Add to cart\" para el producto \"Sauce Labs Backpack\"")
-    public void clickButtonAddToCart() {
-        SauceInventoryService.clickAddToCartButton();
+    @When("Realizo click en el boton \"Add to cart\" de Sauce Labs Bike Light")
+    public void clickButtonAddToCartSauceLabsBikelight() {
+        SauceInventoryService.clickAddToCartButtonLabsBikelight();
     }
 
-    @Then("El contador de productos en el carrito tiene 1 producto")
-    public void verifyAddToCart() {
-        SauceInventoryService.verifyAddToCart();
+    @Then("El contador de productos en el carrito tiene {string} productos")
+    public void verifyAddToCart(String cantidad) {
+        SauceInventoryService.verifyAddToCart(cantidad);
     }
 
 
@@ -35,7 +41,42 @@ public class SauceInventorySteps extends PageSteps {
         SauceInventoryService.clickRemoveToCart();
     }
 
+    @When("El cliente hace click en el carrito")
+    public void clickInCart() {
+        SauceInventoryService.clickCart();
+    }
 
+    @When("El cliente hace click en el boton {string}")
+    public void clickButtonTo(String boton) {
+
+        switch (boton) {
+            case "checkout":
+                SauceInventoryService.clickInCheckout();
+                break;
+            case "continue":
+                SauceInventoryService.clickInContinue();
+                break;
+            case "finish":
+                SauceInventoryService.clickInFinish();
+                break;
+            default:
+                break;
+        }
+    }
+
+    @When("El cliente completa sus datos personales con Nombre {string}, Apellido {string} y Codigo Postal {string}")
+    public void click1(String name, String lastName, String zipCode){
+        SauceInventoryService.enterNameCriteria(name);
+        SauceInventoryService.enterLastNameCriteria(lastName);
+        SauceInventoryService.enterZipCodeCriteria(zipCode);
+    }
+
+
+
+    @Then("El cliente ve el mensaje {string}")
+    public void verificarMensaje(String message){
+        SauceInventoryService.verifyMessage(message);
+    }
 
 
 }

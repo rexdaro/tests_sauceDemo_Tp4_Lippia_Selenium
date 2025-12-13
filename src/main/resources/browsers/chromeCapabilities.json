@@ -1,8 +1,9 @@
 {
-	"browserName": "chrome",
-	"goog:chromeOptions": {"args": ["disable-infobars", "--ignore-certificate-errors", "start-maximized"], 
-						   "extensions": [],
-						   "prefs": {"printing.enabled": false}
-	}, 
-	"platform": "ANY"
-} 
+  "browserName": "chrome",
+  "goog:chromeOptions": {"args": ["disable-infobars", "--no-sandbox", "--disable-dev-shm-usage" , "--test-type", "--ignore-certificate-errors", "--start-maximized", "--disable-blink-features=AutomationControlled", "--profile-directory=Default"],
+    "extensions": [],
+    "prefs": {"printing.enabled": false}
+  },
+  "platform": "ANY",
+  "recordVideo":"false"
+}

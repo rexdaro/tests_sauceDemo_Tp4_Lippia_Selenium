@@ -24,21 +24,24 @@ public class SauceAuthService extends ActionManager {
         click(SauceConstants.LOGIN_BUTTON_NAME);
     }
 
-    public static void verifyPage() {
-        String title = getText(SauceConstants.PRODUCTS_TITLE_CLASS);
-        Assert.assertEquals(title, "Products", "La verificación del título de la página falló después del login.");
+    public static void verifyPage(String pagina) {
+        if (pagina.equals("productos")) {
+
+            String title = getText(SauceConstants.PRODUCTS_TITLE_CLASS);
+            Assert.assertEquals(title, "Products", "Error: No se encontró el título de Productos.");
+
+        } else if (pagina.equals("lockedOut")) {
+            String expectedError = "Epic sadface: Sorry, this user has been locked out.";
+            String actualError = getText(SauceConstants.ERROR_MESSAGE);
+            Assert.assertEquals(actualError, expectedError,
+                    "El mensaje de error no se mostró o el texto no coincide.");
+        }
+        else if (pagina.equals("error")) {
+            String expectedError = "Epic sadface: Username and password do not match any user in this service";
+            String actualError = getText(SauceConstants.ERROR_MESSAGE);
+            Assert.assertEquals(actualError, expectedError,
+                    "El mensaje de error no se mostró o el texto no coincide.");
+        }
     }
-
-    public static void errorVerify() {
-        String errorMessage = getText(SauceConstants.ERROR_MESSAGE);
-        Assert.assertEquals(errorMessage, "Epic sadface: Sorry, this user has been locked out.", "El mensaje de error no se mostro, o se mostro otro mensaje");
-    }
-
-    public static void errorVerifyCredentials() {
-        String errorMessage = getText(SauceConstants.ERROR_MESSAGE);
-        Assert.assertEquals(errorMessage, "Epic sadface: Username and password do not match any user in this service", "El mensaje de error no se mostro, o se mostro otro mensaje");
-    }
-
-
 
 }

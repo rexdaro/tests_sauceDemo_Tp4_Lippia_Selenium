@@ -6,13 +6,16 @@ import org.testng.Assert;
 public class SauceInventoryService extends ActionManager {
 
 
-    public static void clickAddToCartButton() {
-        click(SauceConstants.ADD_TO_CART_BUTTON_NAME);
+    public static void clickAddToCartButtonLabsBackpack() {
+        click(SauceConstants.ADD_TO_CART_BUTTON_SAUCE_LABS_BACKPACK);
+    }
+    public static void clickAddToCartButtonLabsBikelight() {
+        click(SauceConstants.ADD_TO_CART_BUTTON_SAUCE_BIKE_LIGHT);
     }
 
-    public static void verifyAddToCart(){
+    public static void verifyAddToCart(String cantidad){
         String cartContain = getText(SauceConstants.CART_CONTAIN);
-        Assert.assertEquals(cartContain, "1", "no dice 1 el carrito");
+        Assert.assertEquals(cartContain, cantidad, "no contiene la cantidad esperada de articulos el carrito");
     }
 
     public static void clickRemoveToCart(){
@@ -21,6 +24,40 @@ public class SauceInventoryService extends ActionManager {
 
     public static void verifyRemoveToCart(){
         waitInvisibility(SauceConstants.CART_CONTAIN);
+    }
+
+    public static void clickCart() {
+        click(SauceConstants.CART_BUTTON);
+    }
+
+    public static void clickInCheckout() {
+        click(SauceConstants.CHECKOUT_BUTTON);
+    }
+
+    public static void clickInContinue() {
+        click(SauceConstants.CONTINUE_BUTTON);
+    }
+
+    public static void clickInFinish() {
+        click(SauceConstants.FINISH_BUTTON);
+    }
+
+    public static void enterNameCriteria( String name ) {
+        setInput(SauceConstants.INPUT_NAME_CHECKOUT_XPATH, name);
+    }
+
+    public static void enterLastNameCriteria( String lastName ) {
+        setInput(SauceConstants.INPUT_LAST_NAME_CHECKOUT_XPATH, lastName);
+    }
+
+    public static void enterZipCodeCriteria( String zipCode ) {
+        setInput(SauceConstants.INPUT_ZIPCODE_CHECKOUT_XPATH, zipCode);
+    }
+
+    public static void verifyMessage(String message){
+        String mensaje = getText(SauceConstants.MESSAGE_ORDER_COMPLETED);
+        Assert.assertEquals(mensaje, message, "no contiene el mensaje esperado");
+
     }
 
 

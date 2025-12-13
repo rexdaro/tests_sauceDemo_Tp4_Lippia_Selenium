@@ -1,9 +1,26 @@
 {
   "browserName": "chrome",
-  "goog:chromeOptions": {"args": ["disable-infobars","--headless","--window-size=1920x1080 ", "--no-sandbox", "--disable-dev-shm-usage" , "--ignore-certificate-errors", "--start-maximized"],
+  "goog:chromeOptions": {
+    "args": [
+      "disable-infobars",
+      "--headless",
+      "--window-size=1920x1080",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--ignore-certificate-errors",
+      "--start-maximized",
+      "no-default-browser-check",
+      "no-first-run",
+      "enable-automation",
+      "--user-data-dir=/tmp/selenium_temp_profile"
+    ],
     "extensions": [],
-    "prefs": {"printing.enabled": false}
+    "prefs": {
+      "printing.enabled": false,
+      "credentials_enable_service": false,
+      "password_manager_enabled": false
+    }
   },
   "platform": "ANY",
-  "recordVideo":"false"
+  "recordVideo": "false"
 }
