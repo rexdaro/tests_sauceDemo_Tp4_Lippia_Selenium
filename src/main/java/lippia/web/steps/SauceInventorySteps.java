@@ -10,6 +10,23 @@ import lippia.web.services.SauceInventoryService;
 
 public class SauceInventorySteps extends PageSteps {
 
+
+    @Given("El cliente ha iniciado sesion y agregado {string} productos al carrito")
+    public void loginAndAddProducts(String cantidadProductos) {
+
+        SauceAuthService.navegarWeb();
+        SauceAuthService.enterUserCriteria("standard_user");
+        SauceAuthService.enterPasswordCriteria("secret_sauce");
+        SauceAuthService.clickLoginButton();
+
+
+        SauceInventoryService.clickAddToCartButtonLabsBackpack();
+        SauceInventoryService.clickAddToCartButtonLabsBikelight();
+
+
+        SauceInventoryService.verifyAddToCart(cantidadProductos);
+    }
+
     @Given("El contador de productos en el carrito tiene \"0\" productos")
     public void verify0ItemsInCart(){
         SauceInventoryService.verifyRemoveToCart();

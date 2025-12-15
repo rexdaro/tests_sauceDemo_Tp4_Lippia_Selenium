@@ -1,12 +1,7 @@
 Feature: Compra Completa y Validación de Datos en SauceDemo
 
-    Background: Login Exitoso y haber agregado 2 productos al carrito
-      Given El cliente esta en la pagina login de sauce
-      When Ingreso con el usuario "standard_user" y el password "secret_sauce"
-      And Realizo click en el boton login
-      And Realizo click en el boton "Add to cart" de Sauce Labs Backpack
-      And Realizo click en el boton "Add to cart" de Sauce Labs Bike Light
-      Then El contador de productos en el carrito tiene "2" productos
+  Background: El sistema esta listo para la compra
+    Given El cliente ha iniciado sesion y agregado "2" productos al carrito
 
 
   @Smoke @Checkout
