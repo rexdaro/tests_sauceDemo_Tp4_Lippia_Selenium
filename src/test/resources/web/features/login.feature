@@ -16,4 +16,5 @@ Feature: Autenticacion en la pagina de sauce
       | visual_user             | secret_sauce | productos |
       | locked_out_user         | secret_sauce | lockedOut |
       | pepe                    | pepe         | error     |
+      | manu                    | manu         | error     |
 
