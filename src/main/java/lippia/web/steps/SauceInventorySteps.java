@@ -63,6 +63,8 @@ public class SauceInventorySteps extends PageSteps {
         SauceInventoryService.clickCart();
     }
 
+    // arreglar esto no puede haber logica en los steps si puede haber en los service... IMPORTANTE
+
     @When("El cliente hace click en el boton {string}")
     public void clickButtonTo(String boton) {
 
