@@ -25,6 +25,7 @@ public class SauceConstants {
     public static final String INPUT_NAME_CHECKOUT_XPATH = "name:firstName";
     public static final String INPUT_LAST_NAME_CHECKOUT_XPATH = "name:lastName";
     public static final String INPUT_ZIPCODE_CHECKOUT_XPATH = "name:postalCode";
+    public static final String MESSAGE_TITLE_CHECKOUT_OVERVIEW= "class:title";
 
     public static final String MESSAGE_ORDER_COMPLETED = "class:complete-header";
 

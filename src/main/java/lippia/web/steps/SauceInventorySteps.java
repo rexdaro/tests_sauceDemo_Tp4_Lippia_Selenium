@@ -63,24 +63,29 @@ public class SauceInventorySteps extends PageSteps {
         SauceInventoryService.clickCart();
     }
 
-    // arreglar esto no puede haber logica en los steps si puede haber en los service... IMPORTANTE
 
     @When("El cliente hace click en el boton {string}")
     public void clickButtonTo(String boton) {
 
-        switch (boton) {
-            case "checkout":
-                SauceInventoryService.clickInCheckout();
-                break;
-            case "continue":
-                SauceInventoryService.clickInContinue();
-                break;
-            case "finish":
-                SauceInventoryService.clickInFinish();
-                break;
-            default:
-                break;
-        }
+//        aqui habia echo la logica pero me dijeron que no se debe meter logica en los steps
+
+//        switch (boton) {
+//            case "checkout":
+//                SauceInventoryService.clickInCheckout();
+//                break;
+//            case "continue":
+//                SauceInventoryService.clickInContinue();
+//                break;
+//            case "finish":
+//                SauceInventoryService.clickInFinish();
+//                break;
+//            default:
+//                break;
+//        }
+
+        SauceInventoryService.clickInButton(boton);
+
+
     }
 
     @When("El cliente completa sus datos personales con Nombre {string}, Apellido {string} y Codigo Postal {string}")

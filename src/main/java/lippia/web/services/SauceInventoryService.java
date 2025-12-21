@@ -42,6 +42,29 @@ public class SauceInventoryService extends ActionManager {
         click(SauceConstants.FINISH_BUTTON);
     }
 
+    public static void verifyMessageCheckoutOverview(){
+        String mensaje = getText(SauceConstants.MESSAGE_TITLE_CHECKOUT_OVERVIEW);
+        Assert.assertEquals(mensaje, "Checkout: Overview", "no contiene el mensaje esperado");
+    }
+
+
+    public static void clickInButton(String button) {
+        switch (button) {
+            case "checkout":
+                clickInCheckout();
+                break;
+            case "continue":
+                clickInContinue();
+                break;
+            case "finish":
+                verifyMessageCheckoutOverview();
+                clickInFinish();
+                break;
+            default:
+                break;
+        }
+    }
+
     public static void enterNameCriteria( String name ) {
         setInput(SauceConstants.INPUT_NAME_CHECKOUT_XPATH, name);
     }

@@ -14,8 +14,3 @@ Feature: Compra Completa y Validación de Datos en SauceDemo
     Then El cliente ve el mensaje "Thank you for your order!"
 
 
-#      --------------IMPORTANTE------------
-#    cosas a solucionar:
-#    - no puede haber logica en los steps! tengo un swich case y eso no debe estar
-#    - tambien se debe hacer verificacion en la pagina "Checkout: Overview" antes de finalizar la compra.
-
